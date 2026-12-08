@@ -182,6 +182,59 @@ impl Solution7 {
         //unreachable!()
     }
 }
+// Definition for singly-linked list.
+#[derive(PartialEq, Eq, Clone, Debug)]
+pub struct ListNode {
+  pub val: i32,
+  pub next: Option<Box<ListNode>>
+}
+
+impl ListNode {
+  #[inline]
+  fn new(val: i32) -> Self {
+    ListNode {
+      next: None,
+      val
+    }
+  }
+}
+impl solutionMergeLists {
+    pub fn merge_k_lists(mut lists: Vec<Option<Box<ListNode>>>) -> Option<Box<ListNode>> {
+        let mut result:Option<Box<ListNode>> = None;
+        while let Some(list) = lists.pop(){
+        let mut l1 = result;
+        let mut l2 = list;
+
+        let mut joiner = Box::new(ListNode::new(0));
+        let mut x = &mut joiner;
+
+        while l1.is_some()&&l2.is_some(){
+            if l1.as_ref().unwrap().val<=l2.as_ref().unwrap().val{
+                let mut n = l1.take().unwrap();
+                l1 = n.next.take();
+                x.next = Some(n);
+            }
+            else{
+                let mut n = l2.take().unwrap();
+                l2 = n.next.take();
+                x.next = Some(n);
+            }
+            x = x.next.as_mut().unwrap();
+        }
+
+        if(l1.is_some()){
+            x.next=l1;
+        }
+        else{
+            x.next=l2;
+        }
+            result = joiner.next
+        }
+
+        result
+    }
+}
+
 
 #[cfg(test)]
 mod tests {
@@ -208,5 +261,6 @@ struct Solution5 {}
 
 struct Solution6 {}
 struct Solution7 {}
+struct solutionMergeLists {}
 
 fn main() {}
